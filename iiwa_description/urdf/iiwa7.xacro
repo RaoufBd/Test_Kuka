@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="iiwa">
+
+  <!-- Include your macro file -->
+  <xacro:include filename="$(find iiwa_description)/urdf/iiwa.urdf.xacro"/>
+
+  <!-- Call the macro -->
+  <link name="iiwa_dummy_root"/>
+  <xacro:iiwa parent="iiwa_dummy_root" prefix="">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:iiwa>
+
+</robot>
