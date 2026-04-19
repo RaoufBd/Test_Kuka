@@ -1,0 +1,76 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!--
+    ESP-CAM mount on gripper palm.
+    parent  = gripper_base  (the palm link of your parallel gripper)
+    xyz     = "0 0 0.09"    (9 cm above palm centre, pointing down)
+    rpy     = "0 1.5708 0"  (rotate so Z of optical frame points down toward table)
+
+    CRITICAL: espcam_link MUST have <inertial> — even for a visual-only link.
+    Without it Gazebo treats mass=0 → physics NaN → entire robot collapses.
+  -->
+
+  <xacro:macro name="espcam_mount" params="parent xyz:='0 0 0.09' rpy:='0 1.5708 0'">
+
+    <!-- ── physical camera body ── -->
+    <link name="espcam_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.027 0.019 0.015"/>   <!-- ESP32-CAM PCB ~27×19×15 mm -->
+        </geometry>
+        <material name="espcam_black">
+          <color rgba="0.1 0.1 0.1 1.0"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.027 0.019 0.015"/>
+        </geometry>
+      </collision>
+      <!-- 
+        Inertia for a ~5 g PCB (5e-3 kg), box 27×19×15 mm.
+        ixx = m/12*(y²+z²)  iyy = m/12*(x²+z²)  izz = m/12*(x²+y²)
+      -->
+      <inertial>
+        <mass value="0.005"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <inertia
+          ixx="7.6e-7"  ixy="0.0"  ixz="0.0"
+          iyy="8.7e-7"  iyz="0.0"
+          izz="1.1e-6"/>
+      </inertial>
+    </link>
+
+    <!-- fixed joint attaching camera to palm -->
+    <joint name="espcam_joint" type="fixed">
+      <parent link="${parent}"/>
+      <child  link="espcam_link"/>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+    </joint>
+
+    <!-- ── ROS optical frame (Z forward, X right, Y down) ── -->
+    <!-- CRITICAL: must have inertial even as a frame-only link.
+         Mass=0 → Gazebo physics NaN → entire robot collapses on spawn. -->
+    <link name="espcam_optical_frame">
+      <inertial>
+        <mass value="0.001"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <inertia ixx="1e-9" ixy="0" ixz="0"
+                 iyy="1e-9" iyz="0"
+                 izz="1e-9"/>
+      </inertial>
+    </link>
+
+    <joint name="espcam_optical_joint" type="fixed">
+      <parent link="espcam_link"/>
+      <child  link="espcam_optical_frame"/>
+      <!-- ROS optical convention: rotate -90° around X -->
+      <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+    </joint>
+
+  </xacro:macro>
+
+</robot>

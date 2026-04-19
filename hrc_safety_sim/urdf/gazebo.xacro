@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!--
+    gazebo.xacro
+    Gazebo Classic 11 material colours + gazebo_ros2_control plugin.
+  -->
+
+  <xacro:macro name="iiwa_gazebo_classic">
+
+    <!-- ── gazebo_ros2_control plugin (loads controller_manager in Gazebo) ── -->
+    <gazebo>
+      <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
+        <!-- Point at the same controller YAML used by the launch file -->
+        <parameters>$(find hrc_safety_sim)/config/gripper_controllers.yaml</parameters>
+        <!-- Use sim time -->
+        <ros>
+          <remapping>~/robot_description:=/robot_description</remapping>
+        </ros>
+      </plugin>
+    </gazebo>
+
+    <!-- ── Link colours ──────────────────────────────────────────────────── -->
+    <gazebo reference="gripper_base">
+      <material>Gazebo/Grey</material>
+      <self_collide>false</self_collide>
+    </gazebo>
+    <gazebo reference="gripper_finger_left">
+      <material>Gazebo/DarkGrey</material>
+      <self_collide>false</self_collide>
+    </gazebo>
+    <gazebo reference="gripper_finger_right">
+      <material>Gazebo/DarkGrey</material>
+      <self_collide>false</self_collide>
+    </gazebo>
+    <!-- espcam_link colour removed — ESP-CAM is now a world fixture, not a robot link -->
+
+  </xacro:macro>
+
+</robot>

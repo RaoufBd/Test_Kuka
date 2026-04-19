@@ -1,0 +1,38 @@
+/**:
+  ros__parameters:
+    # ============================================================
+    # SSM PARAMETERS - ISO/TS 15066
+    # Simulated values for KUKA LBR iiwa 7 R800
+    # ============================================================
+    
+    # Human velocity parameters (m/s)
+    human_velocity_min: 0.0
+    human_velocity_max: 1.6        # Fast walking speed
+    human_velocity_typical: 1.0    # Normal walking speed
+    
+    # Robot velocity parameters (m/s)
+    robot_velocity_max: 1.3        # KUKA iiwa max TCP speed
+    robot_velocity_sorting: 0.6    # Typical task speed
+    robot_velocity_reduced: 0.2    # Reduced speed in yellow zone
+    
+    # Timing parameters (seconds)
+    response_time_TR: 0.10         # System response latency (100ms)
+    braking_deceleration: 2.0      # Robot deceleration capability (m/s²)
+    
+    # Safety margins (meters)
+    intrusion_margin_C: 0.10       # Human reach margin (100mm)
+    robot_uncertainty_ZR: 0.005    # Robot position uncertainty (5mm)
+    sensor_uncertainty_ZS: 0.020   # Kinect v2 depth uncertainty (20mm)
+    
+    # Computed zone thresholds (meters)
+
+    zone_yellow_threshold: 1.0     # Outer boundary (Syellow)
+    zone_red_threshold: 0.45       # Inner boundary (Sred)
+    
+    # Velocity scaling parameters
+    velocity_scale_max: 1.0        # Full speed factor
+    velocity_scale_min: 0.0        # Complete stop
+    
+    # Update rates (Hz)
+    safety_loop_rate: 30.0         # Skeleton tracking update rate
+    control_loop_rate: 100.0       # Robot command update rate

@@ -1,0 +1,11 @@
+# Initial joint positions for KUKA LBR iiwa 7 R800
+# Used by iiwa_r2c_hardware.xacro to set Gazebo starting pose
+# Units: radians
+initial_positions:
+  joint_a1:  0.0
+  joint_a2: -0.524   # -30 deg  — slight forward tilt, arm above table
+  joint_a3:  0.0
+  joint_a4:  0.785   #  45 deg  — elbow bent
+  joint_a5:  0.0
+  joint_a6:  0.524   #  30 deg
+  joint_a7:  0.0

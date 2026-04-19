@@ -1,0 +1,1769 @@
+<sdf version='1.7'>
+  <world name='hrc_workcell'>
+    <physics type='ode'>
+      <real_time_update_rate>1000</real_time_update_rate>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+    <light name='sun' type='directional'>
+      <cast_shadows>1</cast_shadows>
+      <pose>0 0 10 0 -0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.3 0.3 0.3 1</specular>
+      <direction>-0.5 0.2 -0.9</direction>
+      <attenuation>
+        <range>10</range>
+      </attenuation>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+    <light name='ceiling_light' type='point'>
+      <pose>0 0 4 0 -0 0</pose>
+      <diffuse>0.8 0.8 0.85 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <attenuation>
+        <range>10</range>
+        <linear>0.1</linear>
+      </attenuation>
+      <cast_shadows>0</cast_shadows>
+      <direction>0 0 -1</direction>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+    <model name='ground_plane'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>20 20</size>
+            </plane>
+          </geometry>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>20 20</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.3 0.3 0.35 1</ambient>
+            <diffuse>0.4 0.4 0.45 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='robot_pedestal'>
+      <static>1</static>
+      <pose>0 0 0 0 -0 0</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <pose>0 0 0.3 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.4 0.4 0.6</size>
+            </box>
+          </geometry>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <visual name='visual'>
+          <pose>0 0 0.3 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.4 0.4 0.6</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.3 0.3 0.35 1</ambient>
+            <diffuse>0.4 0.4 0.5 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='worktable'>
+      <static>1</static>
+      <pose>0.45 0.05 0 0 -0 0</pose>
+      <link name='link'>
+        <visual name='top_visual'>
+          <pose>0 0 0.775 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.7 0.6 0.05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.6 0.5 0.35 1</ambient>
+            <diffuse>0.7 0.6 0.4 1</diffuse>
+          </material>
+        </visual>
+        <collision name='top_collision'>
+          <pose>0 0 0.775 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.7 0.6 0.05</size>
+            </box>
+          </geometry>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <visual name='leg1'>
+          <pose>0.32 0.27 0.375 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.75</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1</ambient>
+          </material>
+        </visual>
+        <visual name='leg2'>
+          <pose>-0.32 0.27 0.375 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.75</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1</ambient>
+          </material>
+        </visual>
+        <visual name='leg3'>
+          <pose>0.32 -0.27 0.375 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.75</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1</ambient>
+          </material>
+        </visual>
+        <visual name='leg4'>
+          <pose>-0.32 -0.27 0.375 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.75</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1</ambient>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='block_blue'>
+      <static>0</static>
+      <pose>0.55 0.1 0.84 0 -0 0</pose>
+      <link name='link'>
+        <inertial>
+          <mass>0.08</mass>
+          <inertia>
+            <ixx>5.3e-05</ixx>
+            <iyy>5.3e-05</iyy>
+            <izz>5.3e-05</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <visual name='visual'>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.08</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0.2 1 1</ambient>
+            <diffuse>0 0.2 1 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.08</size>
+            </box>
+          </geometry>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='block_red'>
+      <static>0</static>
+      <pose>0.6 0 0.84 0 -0 0</pose>
+      <link name='link'>
+        <inertial>
+          <mass>0.08</mass>
+          <inertia>
+            <ixx>5.3e-05</ixx>
+            <iyy>5.3e-05</iyy>
+            <izz>5.3e-05</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <visual name='visual'>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.08</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0 0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.08</size>
+            </box>
+          </geometry>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='block_yellow'>
+      <static>0</static>
+      <pose>0.52 0.18 0.84 0 -0 0</pose>
+      <link name='link'>
+        <inertial>
+          <mass>0.08</mass>
+          <inertia>
+            <ixx>5.3e-05</ixx>
+            <iyy>5.3e-05</iyy>
+            <izz>5.3e-05</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <visual name='visual'>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.08</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0.9 0 1</ambient>
+            <diffuse>1 0.9 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.08</size>
+            </box>
+          </geometry>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='block_green'>
+      <static>0</static>
+      <pose>0.5 -0.15 0.84 0 -0 0</pose>
+      <link name='link'>
+        <inertial>
+          <mass>0.08</mass>
+          <inertia>
+            <ixx>5.3e-05</ixx>
+            <iyy>5.3e-05</iyy>
+            <izz>5.3e-05</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <visual name='visual'>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.08</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0.9 0.1 1</ambient>
+            <diffuse>0 0.9 0.1 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>0.06 0.06 0.08</size>
+            </box>
+          </geometry>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='bin_metal'>
+      <static>1</static>
+      <pose>0.45 -0.4 0.78 0 -0 0</pose>
+      <link name='link'>
+        <visual name='body'>
+          <geometry>
+            <box>
+              <size>0.2 0.2 0.15</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.65 0.65 0.7 1</ambient>
+            <diffuse>0.75 0.75 0.8 1</diffuse>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>0.2 0.2 0.15</size>
+            </box>
+          </geometry>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <visual name='label'>
+          <pose>0 -0.101 0.04 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.002 0.04</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='bin_glass'>
+      <static>1</static>
+      <pose>0.3 -0.5 0.78 0 -0 0</pose>
+      <link name='link'>
+        <visual name='body'>
+          <geometry>
+            <box>
+              <size>0.2 0.2 0.15</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0.7 0.85 1</ambient>
+            <diffuse>0 0.8 0.9 1</diffuse>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>0.2 0.2 0.15</size>
+            </box>
+          </geometry>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <visual name='label'>
+          <pose>0 -0.101 0.04 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.002 0.04</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='bin_paper'>
+      <static>1</static>
+      <pose>0.1 -0.55 0.78 0 -0 0</pose>
+      <link name='link'>
+        <visual name='body'>
+          <geometry>
+            <box>
+              <size>0.2 0.2 0.15</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.95 0.95 0.95 1</ambient>
+            <diffuse>1 1 1 1</diffuse>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>0.2 0.2 0.15</size>
+            </box>
+          </geometry>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <visual name='label'>
+          <pose>0 -0.101 0.04 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.002 0.04</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.9 0.85 0.7 1</ambient>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='bin_plastic'>
+      <static>1</static>
+      <pose>-0.1 -0.55 0.78 0 -0 0</pose>
+      <link name='link'>
+        <visual name='body'>
+          <geometry>
+            <box>
+              <size>0.2 0.2 0.15</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0.85 0 1</ambient>
+            <diffuse>1 0.9 0 1</diffuse>
+          </material>
+        </visual>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>0.2 0.2 0.15</size>
+            </box>
+          </geometry>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <visual name='label'>
+          <pose>0 -0.101 0.04 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.002 0.04</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='zone_yellow_ring'>
+      <static>1</static>
+      <pose>0 0 0.005 0 -0 0</pose>
+      <link name='link'>
+        <visual name='visual'>
+          <geometry>
+            <cylinder>
+              <radius>1</radius>
+              <length>0.01</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.9 0.8 0 0.3</ambient>
+            <diffuse>1 0.9 0 0.3</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='zone_red_ring'>
+      <static>1</static>
+      <pose>0 0 0.006 0 -0 0</pose>
+      <link name='link'>
+        <visual name='visual'>
+          <geometry>
+            <cylinder>
+              <radius>0.45</radius>
+              <length>0.01</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.9 0.1 0.1 0.4</ambient>
+            <diffuse>1 0.1 0.1 0.4</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='fence_back'>
+      <static>1</static>
+      <pose>-0.8 0 0.75 0 -0 0</pose>
+      <link name='link'>
+        <visual name='visual'>
+          <geometry>
+            <box>
+              <size>0.05 2 1.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.4 0.4 0.4 0.4</ambient>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='kinect_camera'>
+      <static>1</static>
+      <pose>0.5 0 2.8 3.14159 1.57079 3.14159</pose>
+      <link name='link'>
+        <visual name='body'>
+          <geometry>
+            <box>
+              <size>0.25 0.07 0.05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.1 1</ambient>
+          </material>
+        </visual>
+        <sensor name='depth_camera' type='depth'>
+          <always_on>1</always_on>
+          <update_rate>30</update_rate>
+          <camera>
+            <horizontal_fov>1.2217</horizontal_fov>
+            <image>
+              <width>512</width>
+              <height>424</height>
+              <format>R8G8B8</format>
+            </image>
+            <clip>
+              <near>0.5</near>
+              <far>4.5</far>
+            </clip>
+          </camera>
+          <plugin name='kinect_plugin' filename='libgazebo_ros_camera.so'>
+            <ros>
+              <remapping>~/image_raw:=/kinect/image_raw</remapping>
+              <remapping>~/depth/image_raw:=/kinect/depth/image_raw</remapping>
+              <remapping>~/points:=/kinect/points</remapping>
+            </ros>
+            <camera_name>kinect</camera_name>
+            <frame_name>kinect_frame</frame_name>
+          </plugin>
+        </sensor>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='overhead_espcam'>
+      <static>1</static>
+      <pose>0.45 0.05 1.55 3.14159 1.57079 3.14159</pose>
+      <link name='espcam_body'>
+        <visual name='pcb_visual'>
+          <geometry>
+            <box>
+              <size>0.027 0.019 0.015</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.1 0.1 0.1 1</ambient>
+            <diffuse>0.1 0.1 0.1 1</diffuse>
+          </material>
+        </visual>
+        <visual name='mount_arm'>
+          <pose>0 0 -0.375 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.008</radius>
+              <length>0.75</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.4 0.4 0.4 1</ambient>
+          </material>
+        </visual>
+        <sensor name='espcam_sensor' type='camera'>
+          <update_rate>15</update_rate>
+          <always_on>1</always_on>
+          <visualize>0</visualize>
+          <camera name='espcam'>
+            <image>
+              <width>640</width>
+              <height>480</height>
+              <format>R8G8B8</format>
+            </image>
+            <horizontal_fov>1.2217</horizontal_fov>
+            <clip>
+              <near>0.01</near>
+              <far>5</far>
+            </clip>
+            <noise>
+              <type>gaussian</type>
+              <mean>0</mean>
+              <stddev>0.005</stddev>
+            </noise>
+          </camera>
+          <plugin name='espcam_plugin' filename='libgazebo_ros_camera.so'>
+            <ros>
+              <remapping>~/image_raw:=/espcam/image_raw</remapping>
+              <remapping>~/camera_info:=/espcam/camera_info</remapping>
+            </ros>
+            <camera_name>espcam</camera_name>
+            <frame_name>espcam_optical_frame</frame_name>
+            <hack_baseline>0.0</hack_baseline>
+          </plugin>
+        </sensor>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <gravity>0 0 -9.8</gravity>
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type='adiabatic'/>
+    <scene>
+      <ambient>0.4 0.4 0.4 1</ambient>
+      <background>0.7 0.7 0.7 1</background>
+      <shadows>1</shadows>
+    </scene>
+    <audio>
+      <device>default</device>
+    </audio>
+    <wind/>
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <latitude_deg>0</latitude_deg>
+      <longitude_deg>0</longitude_deg>
+      <elevation>0</elevation>
+      <heading_deg>0</heading_deg>
+    </spherical_coordinates>
+    <gui fullscreen='0'>
+      <camera name='user_camera'>
+        <pose>3.73236 -0.132271 3.13908 0 0.585794 -3.08221</pose>
+        <view_controller>orbit</view_controller>
+        <projection_type>perspective</projection_type>
+      </camera>
+    </gui>
+    <model name='iiwa'>
+      <joint name='world_to_dummy_root' type='fixed'>
+        <pose relative_to='__model__'>0 0 0.6 0 -0 0</pose>
+        <parent>world</parent>
+        <child>iiwa_dummy_root</child>
+      </joint>
+      <link name='iiwa_dummy_root'>
+        <pose relative_to='world_to_dummy_root'>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>-0.1 0 0.07 0 -0 0</pose>
+          <mass>5</mass>
+          <inertia>
+            <ixx>0.05</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.06</iyy>
+            <iyz>0</iyz>
+            <izz>0.03</izz>
+          </inertia>
+        </inertial>
+        <collision name='iiwa_dummy_root_fixed_joint_lump__link_0_collision'>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///home/raouf/ros2_ws_simulation/install/iiwa_description/share/iiwa_description/meshes/lbr_iiwa_14_r820/collision/base_link.stl</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='iiwa_dummy_root_fixed_joint_lump__link_0_visual'>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///home/raouf/ros2_ws_simulation/install/iiwa_description/share/iiwa_description/meshes/lbr_iiwa_14_r820/visual/base_link.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <joint name='joint_a1' type='revolute'>
+        <pose relative_to='iiwa_dummy_root'>0 0 0 0 -0 0</pose>
+        <parent>iiwa_dummy_root</parent>
+        <child>link_1</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-2.9668</lower>
+            <upper>2.9668</upper>
+            <effort>320</effort>
+            <velocity>1.4834</velocity>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name='link_1'>
+        <pose relative_to='joint_a1'>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>0 -0.03 0.12 0 -0 0</pose>
+          <mass>4</mass>
+          <inertia>
+            <ixx>0.1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.09</iyy>
+            <iyz>0</iyz>
+            <izz>0.02</izz>
+          </inertia>
+        </inertial>
+        <collision name='link_1_collision'>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///home/raouf/ros2_ws_simulation/install/iiwa_description/share/iiwa_description/meshes/lbr_iiwa_14_r820/collision/link_1.stl</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='link_1_visual'>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///home/raouf/ros2_ws_simulation/install/iiwa_description/share/iiwa_description/meshes/lbr_iiwa_14_r820/visual/link_1.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <joint name='joint_a2' type='revolute'>
+        <pose relative_to='link_1'>-0.000436 0 0.36 0 -0 0</pose>
+        <parent>link_1</parent>
+        <child>link_2</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-2.0942</lower>
+            <upper>2.0942</upper>
+            <effort>320</effort>
+            <velocity>1.4834</velocity>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name='link_2'>
+        <pose relative_to='joint_a2'>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>0.0003 0.059 0.042 0 -0 0</pose>
+          <mass>4</mass>
+          <inertia>
+            <ixx>0.05</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.018</iyy>
+            <iyz>0</iyz>
+            <izz>0.044</izz>
+          </inertia>
+        </inertial>
+        <collision name='link_2_collision'>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///home/raouf/ros2_ws_simulation/install/iiwa_description/share/iiwa_description/meshes/lbr_iiwa_14_r820/collision/link_2.stl</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='link_2_visual'>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///home/raouf/ros2_ws_simulation/install/iiwa_description/share/iiwa_description/meshes/lbr_iiwa_14_r820/visual/link_2.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <joint name='joint_a3' type='revolute'>
+        <pose relative_to='link_2'>0 0 0 0 -0 0</pose>
+        <parent>link_2</parent>
+        <child>link_3</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-2.9668</lower>
+            <upper>2.9668</upper>
+            <effort>176</effort>
+            <velocity>1.7452</velocity>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name='link_3'>
+        <pose relative_to='joint_a3'>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>0 0.03 0.13 0 -0 0</pose>
+          <mass>3</mass>
+          <inertia>
+            <ixx>0.08</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.075</iyy>
+            <iyz>0</iyz>
+            <izz>0.01</izz>
+          </inertia>
+        </inertial>
+        <collision name='link_3_collision'>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///home/raouf/ros2_ws_simulation/install/iiwa_description/share/iiwa_description/meshes/lbr_iiwa_14_r820/collision/link_3.stl</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='link_3_visual'>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///home/raouf/ros2_ws_simulation/install/iiwa_description/share/iiwa_description/meshes/lbr_iiwa_14_r820/visual/link_3.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <joint name='joint_a4' type='revolute'>
+        <pose relative_to='link_3'>0.000436 0 0.42 0 -0 0</pose>
+        <parent>link_3</parent>
+        <child>link_4</child>
+        <axis>
+          <xyz>0 -1 0</xyz>
+          <limit>
+            <lower>-2.0942</lower>
+            <upper>2.0942</upper>
+            <effort>176</effort>
+            <velocity>1.3089</velocity>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name='link_4'>
+        <pose relative_to='joint_a4'>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>0 0.067 0.034 0 -0 0</pose>
+          <mass>2.7</mass>
+          <inertia>
+            <ixx>0.03</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.01</iyy>
+            <iyz>0</iyz>
+            <izz>0.029</izz>
+          </inertia>
+        </inertial>
+        <collision name='link_4_collision'>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///home/raouf/ros2_ws_simulation/install/iiwa_description/share/iiwa_description/meshes/lbr_iiwa_14_r820/collision/link_4.stl</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='link_4_visual'>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///home/raouf/ros2_ws_simulation/install/iiwa_description/share/iiwa_description/meshes/lbr_iiwa_14_r820/visual/link_4.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <joint name='joint_a5' type='revolute'>
+        <pose relative_to='link_4'>0 0 0 0 -0 0</pose>
+        <parent>link_4</parent>
+        <child>link_5</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-2.9668</lower>
+            <upper>2.9668</upper>
+            <effort>110</effort>
+            <velocity>2.2688</velocity>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name='link_5'>
+        <pose relative_to='joint_a5'>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>0.0001 0.021 0.076 0 -0 0</pose>
+          <mass>1.7</mass>
+          <inertia>
+            <ixx>0.02</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.018</iyy>
+            <iyz>0</iyz>
+            <izz>0.005</izz>
+          </inertia>
+        </inertial>
+        <collision name='link_5_collision'>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///home/raouf/ros2_ws_simulation/install/iiwa_description/share/iiwa_description/meshes/lbr_iiwa_14_r820/collision/link_5.stl</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='link_5_visual'>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///home/raouf/ros2_ws_simulation/install/iiwa_description/share/iiwa_description/meshes/lbr_iiwa_14_r820/visual/link_5.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <joint name='joint_a6' type='revolute'>
+        <pose relative_to='link_5'>0 0 0.4 0 -0 0</pose>
+        <parent>link_5</parent>
+        <child>link_6</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-2.0942</lower>
+            <upper>2.0942</upper>
+            <effort>40</effort>
+            <velocity>2.356</velocity>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name='link_6'>
+        <pose relative_to='joint_a6'>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>0 0.0006 0.0004 0 -0 0</pose>
+          <mass>1.8</mass>
+          <inertia>
+            <ixx>0.025</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.0136</iyy>
+            <iyz>0</iyz>
+            <izz>0.0247</izz>
+          </inertia>
+        </inertial>
+        <collision name='link_6_collision'>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///home/raouf/ros2_ws_simulation/install/iiwa_description/share/iiwa_description/meshes/lbr_iiwa_14_r820/collision/link_6.stl</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='link_6_visual'>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>file:///home/raouf/ros2_ws_simulation/install/iiwa_description/share/iiwa_description/meshes/lbr_iiwa_14_r820/visual/link_6.dae</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <joint name='joint_a7' type='revolute'>
+        <pose relative_to='link_6'>0 0 0 0 -0 0</pose>
+        <parent>link_6</parent>
+        <child>link_7</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-3.0541</lower>
+            <upper>3.0541</upper>
+            <effort>40</effort>
+            <velocity>2.356</velocity>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name='link_7'>
+        <pose relative_to='joint_a7'>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>0 0 0.072182 0 -0 0</pose>
+          <mass>0.628571</mass>
+          <inertia>
+            <ixx>0.0139376</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.0139376</iyy>
+            <iyz>0</iyz>
+            <izz>0.01043</izz>
+          </inertia>
+        </inertial>
+        <collision name='link_7_collision'>
+          <pose>0 0 0.07 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>0.001 0.001 0.001</scale>
+              <uri>file:///home/raouf/ros2_ws_simulation/install/iiwa_description/share/iiwa_description/meshes/lbr_iiwa_14_r820/collision/link_7_2.stl</uri>
+            </mesh>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <collision name='link_7_fixed_joint_lump__gripper_base_collision_1'>
+          <pose>0 0 0.184 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 0.06</size>
+            </box>
+          </geometry>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <friction>
+              <ode/>
+              <torsional>
+                <ode/>
+              </torsional>
+            </friction>
+            <bounce/>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <visual name='link_7_visual'>
+          <pose>0 0 0.07 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>0.001 0.001 0.001</scale>
+              <uri>file:///home/raouf/ros2_ws_simulation/install/iiwa_description/share/iiwa_description/meshes/lbr_iiwa_14_r820/visual/link_7_2.stl</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <visual name='link_7_fixed_joint_lump__gripper_base_visual_1'>
+          <pose>0 0 0.184 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <name>Gazebo/Grey</name>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <joint name='gripper_left_joint' type='prismatic'>
+        <pose relative_to='link_7'>0.03 0 0.214 0 -0 0</pose>
+        <parent>link_7</parent>
+        <child>gripper_finger_left</child>
+        <axis>
+          <xyz>1 0 0</xyz>
+          <limit>
+            <lower>0</lower>
+            <upper>0.04</upper>
+            <effort>50</effort>
+            <velocity>0.1</velocity>
+          </limit>
+          <dynamics>
+            <damping>1</damping>
+            <friction>0.5</friction>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name='gripper_finger_left'>
+        <pose relative_to='gripper_left_joint'>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>0 0 0.04 0 -0 0</pose>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>3e-05</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>3e-05</iyy>
+            <iyz>0</iyz>
+            <izz>1e-05</izz>
+          </inertia>
+        </inertial>
+        <collision name='gripper_finger_left_collision'>
+          <pose>0 0 0.04 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.015 0.04 0.08</size>
+            </box>
+          </geometry>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <friction>
+              <ode/>
+              <torsional>
+                <ode/>
+              </torsional>
+            </friction>
+            <bounce/>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <visual name='gripper_finger_left_visual'>
+          <pose>0 0 0.04 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.015 0.04 0.08</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <name>Gazebo/DarkGrey</name>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <joint name='gripper_right_joint' type='prismatic'>
+        <pose relative_to='link_7'>-0.03 0 0.214 0 -0 0</pose>
+        <parent>link_7</parent>
+        <child>gripper_finger_right</child>
+        <axis>
+          <xyz>-1 0 0</xyz>
+          <limit>
+            <lower>0</lower>
+            <upper>0.04</upper>
+            <effort>50</effort>
+            <velocity>0.1</velocity>
+          </limit>
+          <dynamics>
+            <damping>1</damping>
+            <friction>0.5</friction>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name='gripper_finger_right'>
+        <pose relative_to='gripper_right_joint'>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>0 0 0.04 0 -0 0</pose>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>3e-05</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>3e-05</iyy>
+            <iyz>0</iyz>
+            <izz>1e-05</izz>
+          </inertia>
+        </inertial>
+        <collision name='gripper_finger_right_collision'>
+          <pose>0 0 0.04 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.015 0.04 0.08</size>
+            </box>
+          </geometry>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <friction>
+              <ode/>
+              <torsional>
+                <ode/>
+              </torsional>
+            </friction>
+            <bounce/>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <visual name='gripper_finger_right_visual'>
+          <pose>0 0 0.04 0 -0 0</pose>
+          <geometry>
+            <box>
+              <size>0.015 0.04 0.08</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <name>Gazebo/DarkGrey</name>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <static>0</static>
+      <plugin name='gazebo_ros2_control' filename='libgazebo_ros2_control.so'>
+        <parameters>/home/raouf/ros2_ws_simulation/install/hrc_safety_sim/share/hrc_safety_sim/config/gripper_controllers.yaml</parameters>
+        <ros>
+          <remapping>~/robot_description:=/robot_description</remapping>
+        </ros>
+      </plugin>
+      <pose>0 0 0 0 -0 0</pose>
+    </model>
+    <state world_name='hrc_workcell'>
+      <sim_time>325 562000000</sim_time>
+      <real_time>171 395363048</real_time>
+      <wall_time>1776593764 542203664</wall_time>
+      <iterations>166211</iterations>
+      <model name='bin_glass'>
+        <pose>-0.1 0.55 0.78 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-0.1 0.55 0.78 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='bin_metal'>
+        <pose>0.1 0.55 0.78 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>0.1 0.55 0.78 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='bin_paper'>
+        <pose>0.1 -0.55 0.78 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>0.1 -0.55 0.78 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='bin_plastic'>
+        <pose>-0.1 -0.55 0.78 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-0.1 -0.55 0.78 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='block_blue'>
+        <pose>0.7 0.3 0.84 0 0.00234 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>0.7 0.3 0.84 0 0.00234 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>-0.016619 0.00029 -14.4695 0.008368 0.296837 -0.00894</acceleration>
+          <wrench>-0.00133 2.3e-05 -1.15756 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='block_green'>
+        <pose>0.7 -0.2 0.84 2e-06 -0 -0.002184</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>0.7 -0.2 0.84 2e-06 -0 -0.002184</pose>
+          <velocity>0.00344 0.002467 0.004517 -0.062066 0.086061 -0.000336</velocity>
+          <acceleration>7.82353 5.11201 9.71476 -3.04293 0.353106 0.348038</acceleration>
+          <wrench>0.625882 0.408961 0.777181 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='block_red'>
+        <pose>0.7 -0.05 0.84 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>0.7 -0.05 0.84 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>-0.001655 0.001169 -27.6615 0.013366 0.014673 -0.000116</acceleration>
+          <wrench>-0.000132 9.4e-05 -2.21292 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='block_yellow'>
+        <pose>0.7 0.125 0.84 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>0.7 0.125 0.84 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>-1.1e-05 1e-05 20 0.00034 -0.000525 -0</acceleration>
+          <wrench>-1e-06 1e-06 1.6 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='fence_back'>
+        <pose>-0.8 0 0.75 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-0.8 0 0.75 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='ground_plane'>
+        <pose>0 0 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>0 0 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='iiwa'>
+        <pose>0 -0 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='gripper_finger_left'>
+          <pose>0.118369 0.202646 1.50027 -0.207413 -0.369553 0.141591</pose>
+          <velocity>0.003146 0.002848 -0.005438 0.007086 -0.014094 0.005305</velocity>
+          <acceleration>2.61652 2.52036 -5.6193 -0.049307 0.091488 -0.002841</acceleration>
+          <wrench>0.130826 0.126018 -0.280965 0 -0 0</wrench>
+        </link>
+        <link name='gripper_finger_right'>
+          <pose>0.061935 0.194602 1.47819 -0.207415 -0.369558 0.141598</pose>
+          <velocity>0.003458 0.002699 -0.006304 0.007086 -0.014088 0.005301</velocity>
+          <acceleration>2.92851 2.37174 -6.4859 0.889848 -1.20573 -1.37303</acceleration>
+          <wrench>0.146425 0.118587 -0.324295 0 -0 0</wrench>
+        </link>
+        <link name='iiwa_dummy_root'>
+          <pose>0 0 0.6 0 -0 0</pose>
+          <velocity>1e-06 1e-06 3e-06 1e-05 -1.5e-05 2e-06</velocity>
+          <acceleration>0.001316 0.000748 -0.000973 -0.006914 0.010645 0.002482</acceleration>
+          <wrench>0.006578 0.003739 -0.004864 0 -0 0</wrench>
+        </link>
+        <link name='link_1'>
+          <pose>-0 -0 0.6 1e-06 0 0.369341</pose>
+          <velocity>2e-06 1e-06 2e-06 7e-06 -1.1e-05 0.000339</velocity>
+          <acceleration>0.012864 0.00596 -0.002059 -0.010161 0.014762 0.339912</acceleration>
+          <wrench>0.051455 0.023839 -0.008236 0 -0 0</wrench>
+        </link>
+        <link name='link_2'>
+          <pose>-0.000407 -0.000158 0.96 0.000735 1.56891 0.370077</pose>
+          <velocity>-1e-06 -1e-06 2e-06 -0.007674 0.019828 0.000338</velocity>
+          <acceleration>-0.020502 0.00927 -0.897054 1.37411 -0.583242 -2.84481</acceleration>
+          <wrench>-0.082008 0.037079 -3.58822 0 -0 0</wrench>
+        </link>
+        <link name='link_3'>
+          <pose>-0.000407 -0.000158 0.96 -1.56376 1.29927 -1.19468</pose>
+          <velocity>-1e-06 -1e-06 2e-06 -0.012978 0.017773 0.000328</velocity>
+          <acceleration>-0.155247 -0.059914 -2.93522 0.172941 0.689468 2.75371</acceleration>
+          <wrench>-0.465741 -0.179743 -8.80566 0 -0 0</wrench>
+        </link>
+        <link name='link_4'>
+          <pose>0.391312 0.151353 0.960371 -0.311321 -0.504252 0.523052</pose>
+          <velocity>-4.4e-05 0.000133 -0.008926 -0.013349 0.018729 4.3e-05</velocity>
+          <acceleration>0.157169 0.276069 -8.97547 -1.77943 -0.454472 1.04767</acceleration>
+          <wrench>0.424357 0.745387 -24.2338 0 -0 0</wrench>
+        </link>
+        <link name='link_5'>
+          <pose>0.391311 0.151352 0.960371 -0.36805 -0.466238 0.644543</pose>
+          <velocity>-4.3e-05 0.000134 -0.008925 -0.01051 0.018554 -0.004259</velocity>
+          <acceleration>1.10544 0.952799 -8.2118 -1.70805 0.238405 -0.523459</acceleration>
+          <wrench>1.87924 1.61976 -13.9601 0 -0 0</wrench>
+        </link>
+        <link name='link_6'>
+          <pose>0.170728 0.165594 1.29375 -0.338642 -0.255841 0.561793</pose>
+          <velocity>0.006204 0.004578 -0.00498 0.005963 -0.013645 0.008019</velocity>
+          <acceleration>6.21464 4.58547 -4.99435 0.609318 -0.280711 1.60074</acceleration>
+          <wrench>11.1864 8.25384 -8.98983 0 -0 0</wrench>
+        </link>
+        <link name='link_7'>
+          <pose>0.170728 0.165594 1.29375 -0.207421 -0.369539 0.141595</pose>
+          <velocity>0.006204 0.004578 -0.00498 0.00709 -0.014103 0.005304</velocity>
+          <acceleration>5.23542 3.97888 -5.29843 0.92818 -1.56758 -2.48799</acceleration>
+          <wrench>3.29083 2.50101 -3.33044 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='kinect_camera'>
+        <pose>0.5 0 2.8 3.14159 1.57079 3.14159</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>0.5 0 2.8 3.14159 1.57079 3.14159</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='overhead_espcam'>
+        <pose>0.45 0.05 1.55 3.14159 1.57079 3.14159</pose>
+        <scale>1 1 1</scale>
+        <link name='espcam_body'>
+          <pose>0.45 0.05 1.55 3.14159 1.57079 3.14159</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='robot_pedestal'>
+        <pose>0 0 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>0 0 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='worktable'>
+        <pose>0.45 0.05 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>0.45 0.05 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='zone_red_ring'>
+        <pose>0 0 0.006 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>0 0 0.006 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='zone_yellow_ring'>
+        <pose>0 0 0.005 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>0 0 0.005 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <light name='ceiling_light'>
+        <pose>0 0 4 0 -0 0</pose>
+      </light>
+      <light name='sun'>
+        <pose>0 0 10 0 -0 0</pose>
+      </light>
+    </state>
+  </world>
+</sdf>

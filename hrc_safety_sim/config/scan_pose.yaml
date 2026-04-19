@@ -1,0 +1,95 @@
+# scan_pose.yaml
+# ──────────────────────────────────────────────────────────────────────────────
+# KUKA LBR iiwa 7 R800 — ESP-CAM overhead scan pose
+#
+# Goal: ESP-CAM (mounted on gripper, pointing down) sees the full sorting
+#       table from above while the arm is clear of the workspace.
+#
+# TCP height above table  : ≈ 0.55 m
+# ESP-CAM footprint       : ≈ 0.63 × 0.47 m  (60° FOV at 0.55 m)
+# Table size (hrc_world)  : 0.80 × 0.60 m
+#
+# Joint values (radians):
+#   j1 =  0.00  — base facing forward (table ahead)
+#   j2 =  0.52  — shoulder ~30° forward
+#   j3 =  0.00  — upper arm straight
+#   j4 = -1.57  — elbow 90° (forearm horizontal)
+#   j5 =  0.00  — wrist 1 neutral
+#   j6 =  1.05  — wrist 2 ~60° (tips camera down)
+#   j7 =  0.00  — flange neutral
+#
+# To test in a separate terminal:
+#   ros2 topic pub /iiwa_arm_controller/joint_trajectory \
+#     trajectory_msgs/msg/JointTrajectory \
+#     "{joint_names: [joint_1,joint_2,joint_3,joint_4,joint_5,joint_6,joint_7],
+#       points: [{positions: [0.0, 0.52, 0.0, -1.57, 0.0, 1.05, 0.0],
+#                 time_from_start: {sec: 3, nanosec: 0}}]}"
+# ──────────────────────────────────────────────────────────────────────────────
+
+scan_pose:
+  joint_names:
+    - joint_1
+    - joint_2
+    - joint_3
+    - joint_4
+    - joint_5
+    - joint_6
+    - joint_7
+  positions:
+    - 0.00     # joint_1
+    - 0.52     # joint_2  ~30°
+    - 0.00     # joint_3
+    - -1.57    # joint_4  -90°
+    - 0.00     # joint_5
+    - 1.05     # joint_6  ~60°
+    - 0.00     # joint_7
+  duration_sec: 3.0
+
+home_pose:
+  joint_names:
+    - joint_1
+    - joint_2
+    - joint_3
+    - joint_4
+    - joint_5
+    - joint_6
+    - joint_7
+  positions:
+    - 0.00
+    - 0.00
+    - 0.00
+    - -1.57
+    - 0.00
+    - 1.57
+    - 0.00
+  duration_sec: 4.0
+
+# ── Pick approach parameters (used by task_manager_node) ──────────────────────
+pick:
+  approach_height_above_object: 0.15   # m — pre-grasp hover height
+  grasp_height_offset: 0.005           # m — extra descent past object centroid
+  lift_height: 0.20                    # m — lift after grasp
+
+place:
+  approach_height: 0.10                # m — hover above bin before release
+  retreat_height: 0.10                 # m — lift after release
+
+# ── Bin positions in world frame (from hrc_world.world) ───────────────────────
+# These must match the SDF bin positions.
+bins:
+  plastic:
+    x:  0.50
+    y: -0.75
+    z:  0.93   # bin rim height
+  metal:
+    x:  0.50
+    y: -1.00
+    z:  0.93
+  glass:
+    x:  0.50
+    y: -1.25
+    z:  0.93
+  paper:
+    x:  0.50
+    y: -1.50
+    z:  0.93
